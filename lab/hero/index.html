@@ -1,0 +1,94 @@
+<!doctype html><meta charset="utf-8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#04070d}
+.hero{position:relative;width:1280px;height:340px;overflow:hidden;background:#04070d}
+canvas{position:absolute;left:0;top:0;width:1280px;height:340px}
+.vig{position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(90deg,#04070d,transparent 9%,transparent 91%,#04070d),
+            linear-gradient(180deg,#04070d,transparent 10%,transparent 93%,#04070d)}
+</style>
+<div class="hero"><canvas id="c" width="2560" height="680"></canvas></div>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');x.scale(2,2);
+const W=1280,H=340,vx=W/2,vy=H*0.40;
+// perspective helper: t=0 at the horizon, t=1 at the camera
+const Y=t=>vy+(H-vy)*Math.pow(t,2.0);
+const halfW=t=>18+(W*0.92)*Math.pow(t,1.9);
+
+// 1. the road surface
+const road=new Path2D();
+road.moveTo(vx-halfW(1),Y(1)+40); road.lineTo(vx-halfW(0),Y(0));
+road.lineTo(vx+halfW(0),Y(0));    road.lineTo(vx+halfW(1),Y(1)+40);
+road.closePath();
+const g=x.createLinearGradient(0,Y(0),0,H);
+g.addColorStop(0,'#0c131c'); g.addColorStop(.45,'#131c27'); g.addColorStop(1,'#1a2430');
+x.fillStyle=g; x.fill(road);
+
+x.save(); x.clip(road);
+// 2. the two sides of the site, thrown onto the surface
+const bl=x.createRadialGradient(vx-300,Y(0.15),10,vx-300,Y(0.15),620);
+bl.addColorStop(0,'rgba(159,220,255,.30)'); bl.addColorStop(1,'rgba(159,220,255,0)');
+x.fillStyle=bl; x.fillRect(0,0,W,H);
+const og=x.createRadialGradient(vx+340,Y(0.22),10,vx+340,Y(0.22),560);
+og.addColorStop(0,'rgba(255,122,30,.26)'); og.addColorStop(1,'rgba(255,122,30,0)');
+x.fillStyle=og; x.fillRect(0,0,W,H);
+
+// 3. lane edges, drawn on the surface so they stop where it stops
+function edge(side,alpha,w){
+  x.beginPath(); x.moveTo(vx+side*halfW(0),Y(0)); x.lineTo(vx+side*halfW(1),Y(1)+40);
+  const lg=x.createLinearGradient(0,Y(0),0,H);
+  lg.addColorStop(0,'rgba(222,236,250,0)'); lg.addColorStop(.25,'rgba(222,236,250,'+alpha*.5+')');
+  lg.addColorStop(1,'rgba(222,236,250,'+alpha+')');
+  x.strokeStyle=lg; x.lineWidth=w; x.stroke();
+}
+edge(-1,.5,3); edge(1,.5,3); edge(-0.34,.18,2); edge(0.34,.18,2);
+
+// 4. dashed centre line in the site's orange
+for(let i=0;i<26;i++){
+  const t0=0.06+i*0.037,t1=t0+0.021; if(t1>1.06)break;
+  x.beginPath(); x.moveTo(vx,Y(t0)); x.lineTo(vx,Y(t1));
+  x.strokeStyle='rgba(255,122,30,'+(0.15+0.75*t0)+')';
+  x.lineWidth=0.8+3.4*t0; x.stroke();
+}
+x.restore();
+
+// 5. horizon: radial only, so nothing has a straight edge
+const haze=x.createRadialGradient(vx,Y(0),4,vx,Y(0),520);
+haze.addColorStop(0,'rgba(190,230,255,.20)');
+haze.addColorStop(.30,'rgba(159,220,255,.075)');
+haze.addColorStop(1,'rgba(159,220,255,0)');
+x.fillStyle=haze; x.fillRect(0,0,W,H);
+const core=x.createRadialGradient(vx,Y(0),1,vx,Y(0),120);
+core.addColorStop(0,'rgba(232,244,255,.50)');
+core.addColorStop(.28,'rgba(180,226,255,.16)');
+core.addColorStop(1,'rgba(159,220,255,0)');
+x.fillStyle=core; x.fillRect(0,0,W,H);
+
+// 6. dust, kept on the road surface so it has no rectangular edge
+x.save(); x.clip(road);
+let seed=20261214;
+const rnd=()=>{seed=(seed*1103515245+12345)&0x7fffffff;return seed/0x7fffffff};
+for(let i=0;i<460;i++){
+  const px=rnd()*W, py=Y(0)+rnd()*(H-Y(0));
+  const near=(py-Y(0))/(H-Y(0));
+  const warm=px>vx+100&&rnd()<0.5;
+  const al=(0.04+0.20*rnd())*(0.25+0.75*near);
+  x.fillStyle=warm?'rgba(255,172,102,'+al+')':'rgba(194,228,255,'+al+')';
+  x.beginPath(); x.arc(px,py,0.4+1.5*rnd()*near,0,6.284); x.fill();
+}
+x.restore();
+
+// 7. edge fade, drawn in so the exported file needs no overlay
+x.globalCompositeOperation='source-over';
+function fade(grad,rx,ry,rw,rh){x.fillStyle=grad;x.fillRect(rx,ry,rw,rh)}
+let L=x.createLinearGradient(0,0,W*0.10,0);
+L.addColorStop(0,'#04070d');L.addColorStop(1,'rgba(4,7,13,0)');fade(L,0,0,W*0.10,H);
+let R=x.createLinearGradient(W,0,W*0.90,0);
+R.addColorStop(0,'#04070d');R.addColorStop(1,'rgba(4,7,13,0)');fade(R,W*0.90,0,W*0.10,H);
+let T=x.createLinearGradient(0,0,0,H*0.10);
+T.addColorStop(0,'#04070d');T.addColorStop(1,'rgba(4,7,13,0)');fade(T,0,0,W,H*0.10);
+let B=x.createLinearGradient(0,H,0,H*0.90);
+B.addColorStop(0,'#04070d');B.addColorStop(1,'rgba(4,7,13,0)');fade(B,0,H*0.90,W,H*0.10);
+window.HERO=()=>document.getElementById('c').toDataURL('image/png');
+</script>
