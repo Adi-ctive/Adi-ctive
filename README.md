@@ -4,10 +4,12 @@ I build the parts of a vehicle that decide, and the testing that proves they do 
 
 ### Now
 
-**BharatDrive** · major project, team lead
+**BharatDrive** · *major project, team lead*
+
 Turning Indian dashcam video into test scenarios for self driving software. Detection and tracking, monocular depth, visual SLAM and Kalman filtering recover the position and speed of every road user. 53 OpenSCENARIO files so far, replayed in CARLA. Speed lands within 1% of the on screen reading across 30 daylight clips.
 
-**VirtuSync 2027** · BAJA SAEINDIA internship at NATRAX, Pithampur
+**VirtuSync 2027** · *BAJA SAEINDIA internship at NATRAX, Pithampur*
+
 Vehicle simulation in IPG CarMaker, and analysis of real on track test data.
 
 ### Built
