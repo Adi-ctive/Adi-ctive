@@ -1,6 +1,8 @@
-<img src="assets/banner.svg" alt="Aditya Bhaty, ADAS and autonomous vehicles" width="100%">
+<img src="assets/banner.gif" alt="Aditya Bhaty, ADAS and autonomous vehicles" width="100%">
 
 I build the parts of a vehicle that decide, and the testing that proves they do not fail quietly. Two seasons on an autonomous SAE BAJA car, where I led AEB, functional safety and the static events.
+
+**[adityabhaty.pages.dev](https://adityabhaty.pages.dev)** — my site has two sides. Professional is the engineering. Signature is everything that moves with music.
 
 ### Now
 
@@ -53,6 +55,6 @@ Tools        Python · ROS 2 · IPG CarMaker · CARLA · BeamNG · OpenSCENARIO
 
 ### Elsewhere
 
-[LinkedIn](https://linkedin.com/in/adictive) · [adityabhaty349@gmail.com](mailto:adityabhaty349@gmail.com) · Indore, India
+[Site](https://adityabhaty.pages.dev) · [LinkedIn](https://linkedin.com/in/adictive) · [adityabhaty349@gmail.com](mailto:adityabhaty349@gmail.com) · Indore, India
 
 I am writing up every project I have built since 2024, in order, on LinkedIn.
