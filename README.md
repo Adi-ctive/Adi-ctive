@@ -1,4 +1,4 @@
-<img src="assets/banner.png" alt="Aditya Bhaty, autonomous vehicle and AI/ML engineer" width="100%">
+<img src="assets/hero.png" alt="Aditya Bhaty, autonomous vehicle and AI/ML engineer" width="100%">
 
 I build the parts of a vehicle that decide, and the testing that proves they do not fail quietly. Two seasons on an autonomous SAE BAJA car, where I led AEB, functional safety and the static events. Final year CSE (AI and ML), Indore.
 
