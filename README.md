@@ -28,7 +28,7 @@ I build the parts of a vehicle that decide, and the testing that proves they do 
 
 <img src="assets/sec-tools.png" width="100%">
 
-<a href="https://github.com/Adi-ctive/portfolio"><img src="assets/cards/portfolio.png" width="100%"></a>
+<a href="https://adityabhaty.pages.dev"><img src="assets/cards/portfolio.png" width="100%"></a>
 
 <a href="https://github.com/Adi-ctive/voices"><img src="assets/cards/voices.png" width="100%"></a>
 
