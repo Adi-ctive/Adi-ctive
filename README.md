@@ -26,6 +26,14 @@ I build the parts of a vehicle that decide, and the testing that proves they do 
 
 <a href="https://github.com/Adi-ctive/Eco-Kisan"><img src="assets/cards/ecokisan.png" width="100%"></a>
 
+<img src="assets/sec-tools.png" width="100%">
+
+<a href="https://github.com/Adi-ctive/portfolio"><img src="assets/cards/portfolio.png" width="100%"></a>
+
+<a href="https://github.com/Adi-ctive/voices"><img src="assets/cards/voices.png" width="100%"></a>
+
+<a href="https://github.com/Adi-ctive/imagegen"><img src="assets/cards/imagegen.png" width="100%"></a>
+
 <img src="assets/sec-stack.png" width="100%">
 
 <img src="assets/stack.png" width="100%">
