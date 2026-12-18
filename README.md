@@ -10,6 +10,10 @@ I build the parts of a vehicle that decide, and the testing that proves they do 
 
 <img src="assets/sec-built.png" width="100%">
 
+<a href="https://youtu.be/k-HnQuJCYTE"><img src="assets/cards/adictify.png" width="100%"></a>
+
+<a href="https://youtu.be/k-HnQuJCYTE"><img src="assets/adictify_trailer.jpg" width="100%" alt="Adictify trailer on YouTube"></a>
+
 <a href="https://github.com/Adi-ctive/GamePilot"><img src="assets/cards/gamepilot.png" width="100%"></a>
 
 <a href="https://github.com/Adi-ctive/orbit-daily"><img src="assets/cards/orbit.png" width="100%"></a>
